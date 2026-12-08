@@ -1,0 +1,147 @@
+:root {
+  --separator: #bdb6ab;
+  --text-light: #8d756f;
+  --text-medium: #69564a;
+  --text-dark: #57473c;
+  --link: #9096ad;
+  --link-visited: #a88e9e;
+  --link-hover: #635e70;
+  --link-active: #c06d86;
+  --box-border: #bbb4b0;
+  --bg-dark: #d4d1cb;
+  --bg-medium: #e6e3de;
+  --bg-light: #f0eee9;
+}
+
+body {
+  margin: 0;
+}
+h1 {
+  font-size: 5rem;
+  color: var(--text-dark);
+  margin-top: 3rem;
+  margin-bottom: 2rem;
+  margin-left: 4rem;
+  margin-right: 4rem;
+}
+h2 {
+  font-size: 3rem;
+  color: var(--text-medium);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  margin-left: 4rem;
+  margin-right: 4rem;
+}
+p {
+  font-size: 2rem;
+  color: var(--text-light);
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  margin-left: 5rem;
+  margin-right: 5rem;
+}
+.bottom-text {
+  color: var(--separator);
+  font-size: 1.3rem;
+  margin-top: auto;
+  margin-bottom: 0.4rem;
+}
+.emoji {
+  display: inline-block;
+  image-rendering: pixelated;
+  vertical-align: -0.2em;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:visited {
+  color: var(--link-visited);
+}
+
+a:focus,
+a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+a:active {
+  color: var(--link-active);
+}
+
+.badge-row {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.badge {
+  background-color: var(--bg-dark);
+  padding: 0.8rem;
+  font-size: 1rem;
+  color: var(--text-medium);
+}
+
+.code-var-type {
+  color: #686acf;
+}
+
+.code-str {
+  color: #408340;
+}
+
+.jersey-25-regular {
+  font-family: "Jersey 25", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.jersey-10-regular {
+  font-family: "Jersey 10", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.google-sans-code-badge {
+  font-family: "Google Sans Code", monospace;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  font-variation-settings:
+    "MONO" 1;
+}
+
+#center-container {
+  background-color: var(--bg-light);
+  display: flex;
+  justify-content: center;
+  min-height: 100dvh;
+}
+#center-box {
+  background-color: var(--bg-medium);
+  width: 60rem;
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-style: solid;
+  border-width: 0.1rem;
+  border-bottom-width: 0;
+  border-color: var(--box-border);
+}
+
+.title-break-line {
+  background-color: var(--separator);
+  height: 0.2rem;
+  width: 60%;
+}
+
+.break-line {
+  background-color: var(--separator);
+  height: 0.2rem;
+  width: 40%;
+}
