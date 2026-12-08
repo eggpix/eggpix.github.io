@@ -22,43 +22,42 @@ h1 {
   color: var(--text-dark);
   margin-top: 3rem;
   margin-bottom: 2rem;
-  margin-left: 2rem;
-  margin-right: 2rem;
 }
 h2 {
   font-size: clamp(2rem, 6cqi, 3rem);
   color: var(--text-medium);
   margin-top: 2rem;
   margin-bottom: 1rem;
-  margin-left: 2rem;
-  margin-right: 2rem;
 }
 p {
   font-size: 1.8rem;
   color: var(--text-light);
   margin-top: 1rem;
   margin-bottom: 1rem;
-  margin-left: 2rem;
-  margin-right: 2rem;
+}
+.bottom-gap {
+  height: 3rem;
 }
 .bottom-text {
   color: var(--separator);
   font-size: 1.3rem;
   margin-top: auto;
   margin-bottom: 0.4rem;
-  margin-top: 4rem;
 }
 .emoji {
   display: inline-block;
   image-rendering: pixelated;
   height: 1em;
   vertical-align: -0.2em;
+  margin-left: 0.2em;
+  margin-right: 0.2em;
 }
 
 a {
   color: var(--link);
   text-decoration: none;
   transition: color 0.2s ease;
+  overflow-wrap: anywhere;
 }
 
 a:visited {
@@ -125,14 +124,15 @@ a:active {
   justify-content: center;
   min-height: 100dvh;
   height: 100%;
+  container-type: inline-size;
 }
 #center-box {
   background-color: var(--bg-medium);
   box-sizing: border-box;
-  padding-left: clamp(0rem, 3%, 4rem);
-  padding-right: clamp(0rem, 3%, 4rem);
+  padding-left: clamp(1rem, 5cqi, 4rem);
+  padding-right: clamp(1rem, 5cqi, 4rem);
   width: 100%;
-  height: 100%;
+  height: calc(100vh-2rem);
   max-width: 60rem;
   margin-top: 2rem;
   display: flex;
