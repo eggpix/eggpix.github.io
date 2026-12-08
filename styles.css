@@ -17,28 +17,28 @@ body {
   margin: 0;
 }
 h1 {
-  font-size: 5rem;
+  font-size: clamp(3.5rem, 8cqi, 5rem);
   color: var(--text-dark);
   margin-top: 3rem;
   margin-bottom: 2rem;
-  margin-left: 4rem;
-  margin-right: 4rem;
+  margin-left: 2.5rem;
+  margin-right: 2.5rem;
 }
 h2 {
-  font-size: 3rem;
+  font-size: clamp(2rem, 8cqi, 3rem);
   color: var(--text-medium);
   margin-top: 2rem;
   margin-bottom: 1rem;
-  margin-left: 4rem;
-  margin-right: 4rem;
+  margin-left: 2.5rem;
+  margin-right: 2.5rem;
 }
 p {
-  font-size: 2rem;
+  font-size: 1.8rem;
   color: var(--text-light);
   margin-top: 1rem;
   margin-bottom: 1rem;
-  margin-left: 5rem;
-  margin-right: 5rem;
+  margin-left: 2rem;
+  margin-right: 2rem;
 }
 .bottom-text {
   color: var(--separator);
@@ -49,6 +49,7 @@ p {
 .emoji {
   display: inline-block;
   image-rendering: pixelated;
+  height: 1em;
   vertical-align: -0.2em;
 }
 
@@ -78,6 +79,7 @@ a:active {
   gap: 1rem;
   margin-top: 1.5rem;
   margin-bottom: 2rem;
+  flex-wrap: wrap;
 }
 
 .badge {
@@ -123,6 +125,9 @@ a:active {
 }
 #center-box {
   background-color: var(--bg-medium);
+  box-sizing: border-box;
+  padding-left: 3rem;
+  padding-right: 3rem;
   width: 60rem;
   margin-top: 2rem;
   display: flex;
