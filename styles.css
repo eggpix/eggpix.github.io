@@ -33,7 +33,7 @@ h2 {
 p {
   font-size: 1.8rem;
   color: var(--text-light);
-  margin-top: 1rem;
+  margin-top: 0.5rem;
   margin-bottom: 1rem;
 }
 .bottom-gap {
@@ -113,6 +113,7 @@ a:active {
   margin-top: 0.5rem;
   margin-bottom: 0.5rem;
   margin-right: 0.5rem;
+  margin-left: 0.2rem;
 }
 .logo-lettering {
   display: flex;
@@ -126,6 +127,7 @@ a:active {
   gap: 1rem;
   justify-content: center;
   flex-wrap: wrap;
+  margin-top: 1rem;
 }
 .instant-photo-background {
   border-style: solid;
@@ -233,4 +235,5 @@ a:active {
   background-color: var(--separator);
   height: 0.2rem;
   width: 40%;
+  margin-bottom: 1rem;
 }
