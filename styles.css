@@ -53,14 +53,6 @@ p {
   margin-left: 0.2em;
   margin-right: 0.2em;
 }
-.emoji:hover {
-  animation: swell 0.3s ease;
-}
-@keyframes swell {
-  0%   { transform: scale(1); }
-  50%  { transform: scale(0.9); }
-  100% { transform: scale(1); }
-}
 
 a {
   color: var(--link);
@@ -103,7 +95,7 @@ a:active {
 }
 @keyframes jump {
   0%   { transform: translateY(0); }
-  50%  { transform: translateY(-0.2em); }
+  50%  { transform: translateY(-0.15em); }
   100% { transform: translateY(0); }
 }
 
