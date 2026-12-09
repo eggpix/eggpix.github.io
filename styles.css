@@ -11,6 +11,7 @@
   --bg-dark: #d4d1cb;
   --bg-medium: #e6e3de;
   --bg-light: #f0eee9;
+  --instant-photo-bg: #f3f2f2;
 }
 
 body {
@@ -88,7 +89,7 @@ a:active {
   padding: 0.8rem;
   font-size: 1rem;
   color: var(--text-medium);
-}
+} 
 
 .code-var-type {
   color: #686acf;
@@ -96,6 +97,38 @@ a:active {
 
 .code-str {
   color: #408340;
+}
+
+.instant-photo-container {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.instant-photo-background {
+  border-style: solid;
+  border-width: 0.1rem;
+  border-color: var(--text-dark);
+  background-color: var(--instant-photo-bg);
+}
+.instant-photo {
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--text-dark);
+  width: 9rem;
+  height: 9rem;
+  object-fit: cover;
+  margin: 0.5rem;
+  margin-bottom: 0;
+}
+.instant-photo-note {
+  height: 2rem;
+  width: 100%;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dark)
 }
 
 .jersey-25-regular {
@@ -108,7 +141,6 @@ a:active {
   font-weight: 400;
   font-style: normal;
 }
-
 .google-sans-code-badge {
   font-family: "Google Sans Code", monospace;
   font-optical-sizing: auto;
@@ -117,6 +149,13 @@ a:active {
   font-variation-settings:
     "MONO" 1;
 }
+.caveat {
+  font-family: "Caveat", cursive;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
 
 #center-container {
   background-color: var(--bg-light);
@@ -129,8 +168,8 @@ a:active {
 #center-box {
   background-color: var(--bg-medium);
   box-sizing: border-box;
-  padding-left: clamp(1rem, 5cqi, 4rem);
-  padding-right: clamp(1rem, 5cqi, 4rem);
+  padding-left: clamp(1rem, 8cqi, 6rem);
+  padding-right: clamp(1rem, 8cqi, 6rem);
   width: 100%;
   height: calc(100vh-2rem);
   max-width: 60rem;
