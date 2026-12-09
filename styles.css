@@ -90,6 +90,14 @@ a:active {
   font-size: 1rem;
   color: var(--text-medium);
 } 
+.badge:hover {
+  animation: jump 0.3s ease;
+}
+@keyframes jump {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-0.2em); }
+  100% { transform: translateY(0); }
+}
 
 .code-var-type {
   color: #686acf;
@@ -110,6 +118,19 @@ a:active {
   border-width: 0.1rem;
   border-color: var(--text-dark);
   background-color: var(--instant-photo-bg);
+}
+.instant-photo-background:hover {
+  animation: wiggle 0.4s ease-in-out;
+}
+@keyframes wiggle {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(2deg); }
+  50%  { transform: rotate(-1deg); }
+  75%  { transform: rotate(0.5deg); }
+  100% { transform: rotate(0deg); }
+}
+.instant-photo-container a {
+  text-decoration: none;
 }
 .instant-photo {
   border-style: solid;
