@@ -107,6 +107,20 @@ a:active {
   color: #408340;
 }
 
+.logo-icon {
+  width: 3rem;
+  height: 3rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  margin-right: 0.5rem;
+}
+.logo-lettering {
+  display: flex;
+  align-items: center;
+  font-size: 2rem;
+  color: var(--text-light);
+}
+
 .instant-photo-container {
   display: flex;
   gap: 1rem;
@@ -177,16 +191,22 @@ a:active {
   font-style: normal;
 }
 
-
-#center-container {
+#bg-container {
   background-color: var(--bg-light);
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   min-height: 100dvh;
   height: 100%;
   container-type: inline-size;
+  position: relative;
+}
+#center-container {
+  display: grid;
+  grid-template-columns: max-content 1fr;
 }
 #center-box {
+  grid-column: 1 / -1;
   background-color: var(--bg-medium);
   box-sizing: border-box;
   padding-left: clamp(1rem, 8cqi, 6rem);
@@ -194,7 +214,6 @@ a:active {
   width: 100%;
   height: calc(100vh-2rem);
   max-width: 60rem;
-  margin-top: 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
