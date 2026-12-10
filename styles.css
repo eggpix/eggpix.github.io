@@ -214,7 +214,6 @@ a:active {
   padding-left: clamp(1rem, 8cqi, 6rem);
   padding-right: clamp(1rem, 8cqi, 6rem);
   width: 100%;
-  height: calc(100vh-2rem);
   max-width: 60rem;
   display: flex;
   flex-direction: column;

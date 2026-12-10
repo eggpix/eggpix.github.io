@@ -2,7 +2,7 @@
   "name": "Egg Pixelated",
   "short_name": "EggPix",
   "start_url": "/",
-  "display": "standalone",
+  "display": "browser",
   "background_color": "#e6e3de",
   "theme_color": "#57473c",
   "icons": [
