@@ -1,11 +1,11 @@
 :root {
   --separator: #bdb6ab;
-  --text-light: #8d756f;
-  --text-medium: #69564a;
-  --text-dark: #57473c;
-  --link: #9096ad;
-  --link-visited: #a88e9e;
-  --link-hover: #635e70;
+  --text-light: #78625d;
+  --text-medium: #534339;
+  --text-dark: #4d3f35;
+  --link: #495ba3;
+  --link-visited: #ae5dc3;
+  --link-hover: #53505a;
   --link-active: #c06d86;
   --box-border: #bbb4b0;
   --bg-dark: #d4d1cb;
