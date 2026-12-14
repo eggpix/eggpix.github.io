@@ -148,6 +148,15 @@ a:active {
   cursor: pointer;
 }
 
+.blog-tab,
+.blog-tab:visited,
+.blog-tab:hover,
+.blog-tab:active,
+.blog-tab:focus {
+  text-decoration: none;
+  color: var(--text-light);
+}
+
 .instant-photo-container {
   display: flex;
   gap: 1rem;
@@ -220,7 +229,7 @@ a:active {
   font-style: normal;
 }
 
-#bg-container {
+.bg-container {
   background-color: var(--bg-light);
   display: flex;
   flex-direction: column;
@@ -230,11 +239,11 @@ a:active {
   container-type: inline-size;
   position: relative;
 }
-#center-container {
+.center-container {
   display: grid;
   grid-template-columns: max-content max-content 1fr max-content;
 }
-#center-box {
+.center-box {
   grid-column: 1 / -1;
   background-color: var(--bg-medium);
   box-sizing: border-box;
