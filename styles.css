@@ -122,6 +122,32 @@ a:active {
   color: var(--text-light);
 }
 
+.blog-tab {
+  font-size: 1.6rem;
+  background-color: var(--bg-dark);
+  padding-left: 1.4rem;
+  padding-right: 1.4rem;
+  padding-top: 0.6rem;
+  margin-top: 1.3rem;
+  margin-right: 1rem;
+  color: var(--text-light);
+  --cut: 10px;
+  clip-path: polygon(
+    var(--cut) 0%,
+    calc(100% - var(--cut)) 0%,
+    100% var(--cut),
+    100% 100%,
+    0% 100%,
+    0% var(--cut)
+  );
+  transition: margin-top 0.2s ease-in;
+}
+
+.blog-tab:hover {
+  margin-top: 0.8rem;
+  cursor: pointer;
+}
+
 .instant-photo-container {
   display: flex;
   gap: 1rem;
@@ -206,7 +232,7 @@ a:active {
 }
 #center-container {
   display: grid;
-  grid-template-columns: max-content 1fr;
+  grid-template-columns: max-content max-content 1fr max-content;
 }
 #center-box {
   grid-column: 1 / -1;
