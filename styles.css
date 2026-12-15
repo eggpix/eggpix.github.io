@@ -204,6 +204,7 @@ a:active {
   background-color: var(--bg-medium);
   inset: 0;
   z-index: 1000;
+  height: 100%;
   opacity: 0;
   transform: translateY(1rem);
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
@@ -220,8 +221,6 @@ a:active {
   border-bottom-width: 0.1rem;
   border-color: var(--box-border);
 }
-/* .overlay-close {
-} */
 
 @media (max-width: 600px) {
   .hamburger {
