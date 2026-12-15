@@ -8,6 +8,7 @@
   --link-hover: #53505a;
   --link-active: #c06d86;
   --box-border: #bbb4b0;
+  --bg-depressed: #cccac6;
   --bg-dark: #d4d1cb;
   --bg-medium: #e6e3de;
   --bg-light: #f0eee9;
@@ -122,14 +123,15 @@ a:active {
   color: var(--text-light);
 }
 
-.blog-tab {
+.section-tab {
   font-size: 1.6rem;
   background-color: var(--bg-dark);
   padding-left: 1.4rem;
   padding-right: 1.4rem;
   padding-top: 0.6rem;
-  margin-top: 1.3rem;
-  margin-right: 1rem;
+  height: 2rem;
+  margin-top: auto;
+  margin-right: 0.8rem;
   color: var(--text-light);
   --cut: 10px;
   clip-path: polygon(
@@ -140,21 +142,55 @@ a:active {
     0% 100%,
     0% var(--cut)
   );
-  transition: margin-top 0.2s ease-in;
+  transition: height 0.2s ease-in;
 }
 
-.blog-tab:hover {
-  margin-top: 0.8rem;
+.section-tab:hover {
+  height: 2.6rem;
   cursor: pointer;
 }
 
-.blog-tab,
-.blog-tab:visited,
-.blog-tab:hover,
-.blog-tab:active,
-.blog-tab:focus {
+.section-tab,
+.section-tab:visited,
+.section-tab:hover,
+.section-tab:active,
+.section-tab:focus {
   text-decoration: none;
   color: var(--text-light);
+}
+
+.depressed-section-tab {
+  font-size: 1.6rem;
+  background-color: var(--bg-depressed);
+  padding-left: 1.4rem;
+  padding-right: 1.4rem;
+  padding-top: 0.2rem;
+  overflow: hidden;
+  height: 1.4rem;
+  margin-top: auto;
+  margin-right: 0.8rem;
+  color: var(--text-light);
+  --cut: 10px;
+  clip-path: polygon(
+    var(--cut) 0%,
+    calc(100% - var(--cut)) 0%,
+    100% var(--cut),
+    100% 100%,
+    0% 100%,
+    0% var(--cut)
+  );
+}
+
+.depressed-section-tab:hover {
+  cursor: default;
+  animation: reveal 0.2s ease;
+}
+
+@keyframes reveal {
+  0%   { transform: translateX(0rem); }
+  30% { transform: translateX(0.1rem); }
+  70% { transform: translateX(-0.05rem); }
+  100% { transform: translateX(0rem); }
 }
 
 .instant-photo-container {
@@ -241,7 +277,7 @@ a:active {
 }
 .center-container {
   display: grid;
-  grid-template-columns: max-content max-content 1fr max-content;
+  grid-template-columns: max-content max-content 1fr auto auto auto auto;
 }
 .center-box {
   grid-column: 1 / -1;
