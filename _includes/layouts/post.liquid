@@ -17,8 +17,10 @@
   <body>
     <div class="bg-container">
       <div class="center-container">
-        <img src="/logo.png" class="logo-icon" alt="Egg Pixelated logo.">
-        <div class="logo-lettering jersey-25-regular">Egg Pixelated</div>
+        <a href="/" class="top-logo">
+          <img src="../../logo.png" class="logo-icon" alt="Egg Pixelated logo."></img>
+          <div class="logo-lettering jersey-25-regular">Egg Pixelated</div>
+        </a>
         <nav class="tab-bar">
           <div class="tabs">
             <a href="/" class="section-tab jersey-10-regular">Home</a>
@@ -37,10 +39,11 @@
         </nav>
         <main class="center-box">
           <article class="blog-article">
-            <h1 class="jersey-25-regular">{{ title }}</h1>
-            <div class="title-break-line"></div>
+            <a href="/blog/" class="blog-return jersey-10-regular">&lt; &nbsp;Back to Blogs</a>
+            <h1 class="jersey-25-regular" style="margin-bottom: 1rem; margin-top: 0.5rem;">{{ title }}</h1>
             <time class="jersey-10-regular" datetime="{{ date | dateUtc: 'iso' }}">{{ date | dateUtc: 'display' }}</time>
-            {% if description %}<p class="jersey-10-regular">{{ description }}</p>{% endif %}
+          {% if description %}<p class="jersey-10-regular">{{ description }}</p>{% endif %}
+            <div class="title-break-line"></div>
             <div class="blog-post-content">{{ content }}</div>
           </article>
         </main>

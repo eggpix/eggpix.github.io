@@ -10,6 +10,7 @@
   --box-border: #bbb4b0;
   --bg-depressed: #cccac6;
   --bg-dark: #d4d1cb;
+  --bg-medium-dark: #dad6d0;
   --bg-medium: #e6e3de;
   --bg-light: #f0eee9;
   --instant-photo-bg: #f3f2f2;
@@ -110,6 +111,15 @@ a:active {
   color: #408340;
 }
 
+.top-logo {
+  display: flex;
+}
+.top-logo:hover,
+.top-logo:focus,
+.top-logo:visited,
+.top-logo:active {
+  text-decoration: none;
+}
 .logo-icon {
   display: inline;
   height: 3rem;
@@ -400,7 +410,7 @@ a:active {
 }
 .center-container {
   display: grid;
-  grid-template-columns: max-content max-content 1fr;
+  grid-template-columns: max-content 1fr;
   grid-template-rows: max-content 1fr;
   min-height: 100dvh;
   min-width: min(60rem, 100%);
@@ -429,11 +439,15 @@ a:active {
 .blog-post-list {
   margin-top: 2rem;
 }
+.blog-article {
+  display: flex;
+  flex-direction: column;
+}
 .blog-post-entry {
   display: flex;
   flex-direction: column;
   border-bottom: 0.1rem solid var(--box-border);
-  padding: 1rem 0;
+  padding: 1rem 0.5rem;
   text-align: left;
   text-decoration: none;
   width: 100%;
@@ -452,14 +466,50 @@ a:active {
 .blog-post-entry p {
   margin-bottom: 0;
 }
-.blog-post-entry time {
+time {
   color: var(--time)
 }
 .blog-article > .title-break-line {
   margin-bottom: 1rem;
 }
 .blog-post-content {
-  margin-top: 2rem;
+  /* margin-top: 2rem; */
+  font-family: "Jersey 10", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.blog-post-content h1,
+.blog-post-content h2,
+.blog-post-content h3,
+.blog-post-content h4 {
+  margin-top: 0;
+  font-family: "Jersey 25", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.blog-return {
+  padding: 0.5rem;
+  justify-self: left;
+  width: fit-content;
+  margin-top: 1rem;
+  font-size: 1.5rem;
+  color: var(--text-dark);
+  background-color: var(--bg-medium-dark);
+}
+
+.blog-return:focus,
+.blog-return:active,
+.blog-return:visited {
+  color: var(--text-dark);
+  text-decoration: none;
+  background-color: var(--bg-medium-dark);
+}
+
+.blog-return:hover {
+  color: var(--text-dark);
+  text-decoration: none;
+  background-color: var(--bg-depressed);
 }
 
 .title-break-line {
