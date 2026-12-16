@@ -439,6 +439,39 @@ a:active {
 .blog-post-list {
   margin-top: 2rem;
 }
+.pagination-nav {
+  width: 100%;
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+}
+.pagination-nav ol {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pagination-nav a,
+.pagination-nav a:visited,
+.pagination-nav li > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  color: var(--text-medium);
+  background-color: var(--bg-light);
+  border: 0.1rem solid var(--box-border);
+}
+.pagination-nav a[aria-current="page"] {
+  color: var(--text-dark);
+  background-color: var(--bg-dark);
+}
+.pagination-nav .pagination-disabled {
+  color: var(--separator);
+  background-color: var(--bg-medium);
+}
 .blog-article {
   display: flex;
   flex-direction: column;

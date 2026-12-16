@@ -33,6 +33,28 @@ module.exports = function (eleventyConfig) {
     }).format(date);
   });
 
+  eleventyConfig.addFilter("paginationWindow", (hrefs, currentPage) => {
+    if (!Array.isArray(hrefs)) {
+      throw new TypeError("Pagination links must be an array.");
+    }
+
+    const visibleCount = Math.min(5, hrefs.length);
+    const pageNumber = Math.max(0, Math.min(currentPage, hrefs.length - 1));
+    const start = Math.max(
+      0,
+      Math.min(pageNumber - Math.floor(visibleCount / 2), hrefs.length - visibleCount),
+    );
+
+    return Array.from({ length: visibleCount }, (_, index) => {
+      const pageIndex = start + index;
+      return {
+        href: hrefs[pageIndex],
+        number: pageIndex + 1,
+        current: pageIndex === pageNumber,
+      };
+    });
+  });
+
   return {
     dir: {
       includes: "_includes",

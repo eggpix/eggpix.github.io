@@ -1,3 +1,10 @@
+---
+pagination:
+  data: collections.posts
+  size: 10
+  reverse: true
+permalink: "blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber | plus: 1 }}/{% endif %}index.html"
+---
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -10,9 +17,9 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Egg Pixelated</title>
     <meta name="description" content="Egg Pixelated likes to make apps, music, games, and more. Check out what she's made!">
-    <link rel="icon" href="../favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
-    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#57473c">
     <meta property="og:title" content="Egg Pixelated">
     <meta property="og:description" content="Egg Pixelated likes to make apps, music, games, and more. Check out what she's made!">
@@ -24,13 +31,13 @@
     <style>
       .tab-overlay { visibility: hidden; }
     </style>
-    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
     <div class="bg-container">
       <div class="center-container">
         <a href="/" class="top-logo">
-          <img src="../logo.png" class="logo-icon" alt="Egg Pixelated logo."></img>
+          <img src="/logo.png" class="logo-icon" alt="Egg Pixelated logo."></img>
           <div class="logo-lettering jersey-25-regular">Egg Pixelated</div>
         </a>
         <nav class="tab-bar">
@@ -40,21 +47,20 @@
           </div>
           <div id="tab-overlay" class="tab-overlay">
             <div class="overlay-bar">
-              <button class="overlay-close menu-button flex-btn"><img src="../assets/close-menu.png" class="btn-icon"></button>
+              <button class="overlay-close menu-button flex-btn"><img src="/assets/close-menu.png" class="btn-icon"></button>
             </div>
             <div>
               <a href="/" class="list-item jersey-10-regular">Home</a>
               <a class="list-item jersey-10-regular active-list">Blog</a>
             </div>
           </div>
-          <button class="menu-button hamburger"><img src="../assets/hamburger-menu.png" class="btn-icon"></button>
+          <button class="menu-button hamburger"><img src="/assets/hamburger-menu.png" class="btn-icon"></button>
         </nav>
         <div class="center-box">
           <h1 class="jersey-25-regular">Welcome to My Blog</h1>
           <div class="title-break-line"></div>
           <div class="blog-post-list">
-            {% assign posts = collections.posts | reverse %}
-            {% for post in posts %}
+            {% for post in pagination.items %}
               <a href="{{ post.url }}" class="blog-post-entry">
                 <h2 class="jersey-25-regular">{{ post.data.title }}</h2>
                 <time class="jersey-10-regular" datetime="{{ post.date | dateUtc: 'iso' }}">{{ post.date | dateUtc: 'display' }}</time>
@@ -64,9 +70,35 @@
               <p class="jersey-10-regular">No posts yet. Check back soon!</p>
             {% endfor %}
           </div>
+          {% if pagination.pages.size > 1 %}
+            {% assign visiblePages = pagination.hrefs | paginationWindow: pagination.pageNumber %}
+            <nav class="pagination-nav" aria-label="Blog pages">
+              <ol>
+                <li>
+                  {% if pagination.href.previous %}
+                    <a class="pagination-arrow jersey-10-regular" href="{{ pagination.href.previous }}" aria-label="Previous page"><span aria-hidden="true">&lt;</span></a>
+                  {% else %}
+                    <span class="pagination-arrow pagination-disabled jersey-10-regular" aria-disabled="true" aria-label="No previous page"><span aria-hidden="true">&lt;</span></span>
+                  {% endif %}
+                </li>
+                {% for pageEntry in visiblePages %}
+                  <li>
+                    <a class="jersey-10-regular" href="{{ pageEntry.href }}"{% if pageEntry.current %} aria-current="page"{% endif %}>{{ pageEntry.number }}</a>
+                  </li>
+                {% endfor %}
+                <li>
+                  {% if pagination.href.next %}
+                    <a class="pagination-arrow jersey-10-regular" href="{{ pagination.href.next }}" aria-label="Next page"><span aria-hidden="true">&gt;</span></a>
+                  {% else %}
+                    <span class="pagination-arrow pagination-disabled jersey-10-regular" aria-disabled="true" aria-label="No next page"><span aria-hidden="true">&gt;</span></span>
+                  {% endif %}
+                </li>
+              </ol>
+            </nav>
+          {% endif %}
         </div>
       </div>
     </div>
-    <script src="../script.js"></script>
+    <script src="/script.js"></script>
   </body>
 </html>
