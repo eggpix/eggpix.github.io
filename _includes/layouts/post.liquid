@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght,MONO@0,300..800,1;1,300..800,1&family=Jersey+10&family=Jersey+25&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | Egg Pixelated</title>
+    <meta name="description" content="{{ description }}">
+    <link rel="icon" href="/favicon.ico">
+    <style>
+      .tab-overlay { visibility: hidden; }
+    </style>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="bg-container">
+      <div class="center-container">
+        <img src="/logo.png" class="logo-icon" alt="Egg Pixelated logo.">
+        <div class="logo-lettering jersey-25-regular">Egg Pixelated</div>
+        <nav class="tab-bar">
+          <div class="tabs">
+            <a href="/" class="section-tab jersey-10-regular">Home</a>
+            <a href="/blog/" class="section-tab jersey-10-regular">Blog</a>
+          </div>
+          <div id="tab-overlay" class="tab-overlay">
+            <div class="overlay-bar">
+              <button class="overlay-close menu-button flex-btn"><img src="/assets/close-menu.png" class="btn-icon" alt="Close menu"></button>
+            </div>
+            <div>
+              <a href="/" class="list-item jersey-10-regular">Home</a>
+              <a href="/blog/" class="list-item jersey-10-regular">Blog</a>
+            </div>
+          </div>
+          <button class="menu-button hamburger"><img src="/assets/hamburger-menu.png" class="btn-icon" alt="Open menu"></button>
+        </nav>
+        <main class="center-box">
+          <article class="blog-article">
+            <h1 class="jersey-25-regular">{{ title }}</h1>
+            <div class="title-break-line"></div>
+            <time class="jersey-10-regular" datetime="{{ date | dateUtc: 'iso' }}">{{ date | dateUtc: 'display' }}</time>
+            {% if description %}<p class="jersey-10-regular">{{ description }}</p>{% endif %}
+            <div class="blog-post-content">{{ content }}</div>
+          </article>
+        </main>
+      </div>
+    </div>
+    <script src="/script.js"></script>
+  </body>
+</html>

@@ -21,11 +21,56 @@
     <meta property="og:type" content="website">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <style>
+      .tab-overlay { visibility: hidden; }
+    </style>
     <link rel="stylesheet" href="../styles.css">
   </head>
   <body>
-    <h1>Under Construction!</h1>
-    <h2>Check back later.</h2>
+    
+    
+
+    <div class="bg-container">
+      <div class="center-container">
+        <img src="../logo.png" class="logo-icon" alt="Egg Pixelated logo."></img>
+        <div class="logo-lettering jersey-25-regular">Egg Pixelated</div>
+        <nav class="tab-bar">
+          <div id="tab-list" class="tabs">
+            <a href="/" class="section-tab jersey-10-regular">Home</a>
+            <div class="depressed-section-tab jersey-10-regular">Blog</div>
+          </div>
+          <div id="tab-overlay" class="tab-overlay">
+            <div class="overlay-bar">
+              <button class="overlay-close menu-button flex-btn"><img src="../assets/close-menu.png" class="btn-icon"></button>
+            </div>
+            <div>
+              <a href="/" class="list-item jersey-10-regular">Home</a>
+              <a class="list-item jersey-10-regular active-list">Blog</a>
+            </div>
+          </div>
+          <button class="menu-button hamburger"><img src="../assets/hamburger-menu.png" class="btn-icon"></button>
+        </nav>
+        <div class="center-box">
+          <h1 class="jersey-25-regular">Welcome to My Blog</h1>
+          <div class="title-break-line"></div>
+          <div class="blog-post-list">
+            {% assign posts = collections.posts | reverse %}
+            {% for post in posts %}
+              <a href="{{ post.url }}" class="blog-post-entry">
+                <h2 class="jersey-25-regular">{{ post.data.title }}</h2>
+                <time class="jersey-10-regular" datetime="{{ post.date | dateUtc: 'iso' }}">{{ post.date | dateUtc: 'display' }}</time>
+                <p class="jersey-10-regular">{{ post.data.description }}</p>
+              </a>
+            {% else %}
+              <p class="jersey-10-regular">No posts yet. Check back soon!</p>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
     <script src="../script.js"></script>
   </body>
 </html>
