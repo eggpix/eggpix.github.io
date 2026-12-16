@@ -186,6 +186,9 @@ a:active {
   cursor: pointer;
   background-color: var(--bg-medium);
 }
+.menu-button:focus:not(:focus-visible) {
+  outline: none;
+}
 .btn-icon {
   image-rendering: pixelated;
   height: 2rem;
@@ -211,7 +214,7 @@ body:has(dialog[open]:modal) {
   margin: 0;
   border: none;
   width: 100vw;
-  height: 100dvh;
+  height: 200dvh;
   opacity: 0;
   transform: translateY(2rem);
   transition: 
