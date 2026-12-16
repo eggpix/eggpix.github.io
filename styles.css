@@ -478,6 +478,16 @@ time {
   font-weight: 400;
   font-style: normal;
 }
+.blog-post-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1rem auto;
+}
+.blog-post-content img.align-left {
+  margin-left: 0;
+  margin-right: auto;
+}
 .blog-post-content h1,
 .blog-post-content h2,
 .blog-post-content h3,

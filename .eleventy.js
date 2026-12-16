@@ -1,5 +1,6 @@
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("assets");
+  eleventyConfig.addPassthroughCopy("blog-posts/**/*.{png,jpg,jpeg,gif,webp,svg}");
 
   [
     "apple-touch-icon.png",
