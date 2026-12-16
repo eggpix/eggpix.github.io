@@ -190,11 +190,6 @@ a:active {
   cursor: pointer;
   background-color: var(--bg-medium);
 }
-/* Desktop un-highlighting un-fix */
-button:focus-visible {
-  outline: 2px solid #005fcc;
-  outline-offset: 2px;
-}
 .btn-icon {
   image-rendering: pixelated;
   height: 2rem;
