@@ -140,7 +140,6 @@ a:active {
   list-style: none;
   border-style: solid;
   background: none;
-  width: 100%;
   border-width: 0;
   border-bottom-width: 0.1rem;
   border-color: var(--box-border);
@@ -198,16 +197,38 @@ a:active {
   justify-content: flex-end;
 }
 
+/* Lock background scrolling when modal dialog is open */
+body:has(dialog[open]:modal) {
+  overflow: hidden;
+}
+
 .tab-overlay {
-  visibility: hidden;
-  position: fixed;
   background-color: var(--bg-medium);
-  inset: 0;
-  z-index: 1000;
-  height: 100%;
+  border: none;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: none;
+  width: 100vw;
+  height: 100dvh;
   opacity: 0;
-  transform: translateY(1rem);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  transform: translateY(2rem);
+  transition: 
+    opacity 0.3s ease-out,
+    transform 0.3s ease-out,
+    display 0.3s ease-out allow-discrete,
+    overlay 0.3s ease-out allow-discrete;
+}
+.tab-overlay[open] {
+  opacity: 1;
+  transform: translateY(0);
+}
+@starting-style {
+  .tab-overlay[open] {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
 }
 
 .overlay-bar {
@@ -215,6 +236,7 @@ a:active {
   justify-content: flex-end;
   background-color: var(--bg-light);
   height: 4rem;
+  width: 100%;
 
   border-style: solid;
   border-width: 0;
@@ -229,12 +251,6 @@ a:active {
   .tabs {
     display: none;
     flex-direction: column;
-  }
-  
-  .tab-overlay.open {
-    visibility: visible;
-    transform: translateY(0);
-    opacity: 1;
   }
 }
 
